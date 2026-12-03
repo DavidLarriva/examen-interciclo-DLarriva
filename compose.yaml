@@ -1,0 +1,20 @@
+services:
+  procesador:
+    build: .
+    command: ["python", "procesador.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/salud', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  entrada:
+    build: .
+    command: ["python", "entrada.py"]
+    depends_on:
+      procesador:
+        condition: service_healthy
+    environment:
+      PROCESADOR_URL: http://procesador:8001
+    ports:
+      - "127.0.0.1:8080:8080"
