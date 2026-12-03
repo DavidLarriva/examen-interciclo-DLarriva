@@ -12,6 +12,18 @@ Entrada pasa esa respuesta al cliente
 Con docker compose. El puerto 8080 del equipo debe estar libre.
 
 
+para ejecutar solamente la entrada o el procesador
+
+Para inicializar TODO 
+
+docker compose up -d –build
+
+entrada 
+docker compose -f 'compose.yaml' up -d --build 'entrada'
+
+docker compose -f 'compose.yaml' up -d --build 'procesador'
+
+
 
 La respuesta esperada es HTTP 200 con subtotal 12
 
